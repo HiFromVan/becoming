@@ -8,4 +8,4 @@ pub mod reaction_diffusion;
 pub mod gravity;
 
 pub use reaction_diffusion::ReactionDiffusion;
-pub use gravity::{Gravity, ParticleState};
+pub use gravity::{Gravity, ParticleState, NBodyGravity, NBodyState, Body};

@@ -4,6 +4,8 @@
 //! F = G * m / r²，方向指向中心。
 //!
 //! 这是宇宙第一次知道"距离"意味着什么。
+//!
+//! N 体版本：多个粒子互相吸引，观察自发涌现的结构。
 
 use core::rule::Rule;
 use serde::{Deserialize, Serialize};
@@ -70,5 +72,95 @@ impl Rule for Gravity {
 
     fn name(&self) -> &str {
         "gravity"
+    }
+}
+
+// ── N 体 ──────────────────────────────────────────────────────────────────────
+
+/// 单个粒子的状态（N 体系统中的一员）
+#[derive(Clone, Serialize, Deserialize)]
+pub struct Body {
+    pub x: f32,
+    pub y: f32,
+    pub prev_x: f32,
+    pub prev_y: f32,
+    pub mass: f32,
+}
+
+impl Body {
+    pub fn new(x: f32, y: f32, vx: f32, vy: f32, mass: f32, dt: f32) -> Self {
+        Self { x, y, prev_x: x - vx * dt, prev_y: y - vy * dt, mass }
+    }
+
+    /// 从两步位置差估算速度（不参与积分，仅用于渲染）
+    pub fn speed(&self, dt: f32) -> f32 {
+        let vx = (self.x - self.prev_x) / (2.0 * dt);
+        let vy = (self.y - self.prev_y) / (2.0 * dt);
+        (vx * vx + vy * vy).sqrt()
+    }
+}
+
+/// N 体系统的状态
+#[derive(Clone, Serialize, Deserialize)]
+pub struct NBodyState {
+    pub bodies: Vec<Body>,
+}
+
+/// N 体引力规则
+///
+/// 每个粒子受所有其他粒子的引力，Verlet 积分。
+/// softening 参数避免近距离时力爆炸：用 r² + ε² 代替 r²。
+pub struct NBodyGravity {
+    pub g: f32,
+    pub softening: f32,
+}
+
+impl NBodyGravity {
+    pub fn new(g: f32, softening: f32) -> Self {
+        Self { g, softening }
+    }
+}
+
+impl Rule for NBodyGravity {
+    type State = NBodyState;
+
+    fn step(&self, state: &Self::State, dt: f32) -> Self::State {
+        let n = state.bodies.len();
+        let eps2 = self.softening * self.softening;
+        let dt2 = dt * dt;
+
+        let mut next_bodies = state.bodies.clone();
+
+        for i in 0..n {
+            let bi = &state.bodies[i];
+            let mut ax = 0.0_f32;
+            let mut ay = 0.0_f32;
+
+            for j in 0..n {
+                if i == j { continue; }
+                let bj = &state.bodies[j];
+                let dx = bj.x - bi.x;
+                let dy = bj.y - bi.y;
+                let r2 = dx * dx + dy * dy + eps2;
+                let r = r2.sqrt();
+                let a = self.g * bj.mass / r2;
+                ax += a * dx / r;
+                ay += a * dy / r;
+            }
+
+            let next_x = 2.0 * bi.x - bi.prev_x + ax * dt2;
+            let next_y = 2.0 * bi.y - bi.prev_y + ay * dt2;
+
+            next_bodies[i].prev_x = bi.x;
+            next_bodies[i].prev_y = bi.y;
+            next_bodies[i].x = next_x;
+            next_bodies[i].y = next_y;
+        }
+
+        NBodyState { bodies: next_bodies }
+    }
+
+    fn name(&self) -> &str {
+        "nbody_gravity"
     }
 }
