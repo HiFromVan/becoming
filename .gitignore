@@ -6,3 +6,7 @@
 worlds/*.json
 .idea/
 .claude/settings.local.json
+MEMORY.md
+develop/
+PRINCIPLES.md
+history/

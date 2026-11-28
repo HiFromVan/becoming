@@ -2,42 +2,46 @@
 
 **English** | [中文](./README.zh.md)
 
----
+> 13.8 billion years ago, there was no life, no consciousness, no observer. Only equations running.
+> Then at some moment, matter began to perceive itself. No one knows how that moment happened.
 
-13.8 billion years ago, there was no life, no consciousness, no observer.
-Only equations running.
+Becoming asks one question: **what is the essence of autonomous consciousness, and can it be built in a machine?**
 
-Then at some moment, matter began to perceive itself.
+## Starting points
 
-No one knows how that moment happened.
+- **Consciousness is an algorithm.** Strip away neurons and flesh, and what remains is a way of processing information. The same algorithm running on any substrate should give rise to the same thing.
+- **First principles.** Before proposing anything, find exactly where existing theories (Global Workspace, the Free Energy Principle, Integrated Information Theory, autopoiesis, ...) break down.
+- **Essence, not scale.** The goal is a small set of self-consistent rules with no special cases, not bigger models and more tuning.
 
----
+## How it moves forward
 
-## Two things I'm trying to understand
+In cairns: piles of stones left along a trail with no path, each one marking "I was here, and this is what I saw".
 
-Under what conditions does matter go from dead to alive.
-Under what conditions does a living thing begin to know that it's alive.
+Each cairn = **one claim about the essence + one experiment or argument that could refute it.** Only claims that survive move the work forward.
 
----
+| # | Claim | Status |
+|---|---|---|
+| 01 | [Consciousness is an algorithm](stones/01-algorithm/) (in Chinese) | In progress |
 
-## My approach
+## Code
 
-Start from a blank page.
-Write down the minimal set of rules.
-Define space, define energy, define how information propagates.
-Then let it run, and watch.
+A Rust workspace:
 
-Not simulating the known world.
-Defining a world from zero, to see if it grows something I don't know.
+| Path | What |
+|---|---|
+| `crates/core`, `physics`, `universe`, `renderer`, `app` | An artificial universe defined from zero: fields, reaction-diffusion, gravity |
+| `crates/brain` | Izhikevich spiking neuron model |
 
----
+```bash
+cargo run -p becoming                    # the universe
+cargo run -p becoming --example conway   # Game of Life (also gravity_vis, nbody_vis)
+cargo run -p brain                       # three neuron firing patterns, as PNGs
+```
 
-## About this project
+## References
 
-There is no day it will be finished.
-Every time my understanding of math or physics moves forward a step, it deepens another layer.
+Papers and notes that shaped this project live in [`references/`](references/).
 
-It is not a tool. Not a product. Not a demo.
-It is a problem that is running.
+## License
 
----
+[LICENSE](./LICENSE)
