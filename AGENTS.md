@@ -26,6 +26,7 @@ becoming/
 ├── crates/                    Rust 工作区
 │   ├── core, physics, universe, renderer, app   人工宇宙（场、规则、引力、反应扩散）
 │   └── brain                  Izhikevich 脉冲神经元
+├── docs/                      对其他理论和项目的分析与结论
 └── references/                启发这个项目的论文与笔记
 ```
 
