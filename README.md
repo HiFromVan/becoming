@@ -22,7 +22,8 @@ Each cairn = **one claim about the essence + one experiment or argument that cou
 | # | Claim | Status |
 |---|---|---|
 | 01 | [Consciousness is an algorithm](stones/01-algorithm/) (in Chinese) | Done: claim not supported; a frozen LLM was an invalid carrier, moved on to 02 |
-| 02 | [What is maintained must be the self](stones/02-self-structure/) (in Chinese) | Both runs invalid; "one life" was pure cost in the data, moving to "learning gated by internal state" |
+| 02 | [What is maintained must be the self](stones/02-self-structure/) (in Chinese) | Both runs invalid; "one life" was pure cost in the data |
+| 03 | [Changing oneself when one's own state says so](stones/03-homeostasis/) (in Chinese) | Refuted: plain reward-driven learning beats internal-state gating |
 
 ## Code
 
