@@ -21,7 +21,8 @@ Each cairn = **one claim about the essence + one experiment or argument that cou
 
 | # | Claim | Status |
 |---|---|---|
-| 01 | [Consciousness is an algorithm](stones/01-algorithm/) (in Chinese) | In progress |
+| 01 | [Consciousness is an algorithm](stones/01-algorithm/) (in Chinese) | Done: claim not supported; a frozen LLM was an invalid carrier, moved on to 02 |
+| 02 | [What is maintained must be the self](stones/02-self-structure/) (in Chinese) | In design |
 
 ## Code
 
