@@ -1,16 +1,16 @@
-//! 石堆 02b：维持的必须是自己。（第一轮的代码在提交 766d6d9）
+//! 石堆 03：由自己的状态决定什么时候改变自己。（石堆 02 的代码在提交 7fe9da1）
 //!
 //! 左右对称的 Braitenberg 小车：两个传感器、两个轮子、3 个参数（同侧、交叉、偏置）。
-//! 四组用完全相同的搜索方式（在当前参数附近随机跳一步），只差"什么时候跳"和"会不会死"：
-//!   A 维持自己：能量水平低于阈值时跳，低得越多越常跳；能量归零就停止。
-//!   B 配对对照：跳的时刻照抄 A，跳的方向来自自己的随机数；不会停止。
-//!   R 追求奖励：最近的平均奖励（能量变化）为负时跳，负得越多越常跳；不会停止。
-//!   I 不死的 A：探索性，不进判定。
+//! 三组都不会死，搜索方式相同（在当前参数附近随机跳一步），只差"什么时候跳"：
+//!   H 看自己的状态：能量水平低于阈值时跳，低得越多越常跳。
+//!   B 配对（B′）：跳的时刻逐步照抄 H，方向来自自己的随机数。
+//!   R 看奖励（R′）：最近的平均奖励（吃进的能量 − 消耗，不截断）为负时跳，负得越多越常跳。
 //!
 //! 每辆车先学到稳定，然后从这个状态分别复制三份，各施加一种扰动，记录多少步重新稳定。
 //!
-//!   cargo run -p selfkeep --release              正式实验（种子 1001–1100）
-//!   cargo run -p selfkeep --release -- tune A    调参（种子 101–120，只看初始学会）
+//!   cargo run -p selfkeep --release              正式实验（种子 2001–2100）
+//!   cargo run -p selfkeep --release -- check     设计自检（种子 101–120）
+//!   cargo run -p selfkeep --release -- tune H    调参（种子 101–120，只看初始学会）
 //!   cargo run -p selfkeep --release -- calib     校准世界：冻结参数的小车 5000 步吃多少（INIT=3 个参数）
 
 use std::f64::consts::PI;
@@ -57,10 +57,9 @@ impl Rng {
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Kind {
-    A,
+    H,
     B,
     R,
-    I,
 }
 
 /// 环面上从 a 指向 b 的最短位移。
@@ -86,6 +85,8 @@ struct Car {
     swap_wheels: bool,
     invert: bool,
     eaten: usize,
+    jumps: usize,
+    steps_used: usize, // 上一次 settle 跑了多少步
 }
 
 impl Car {
@@ -107,6 +108,8 @@ impl Car {
             swap_wheels: false,
             invert: false,
             eaten: 0,
+            jumps: 0,
+            steps_used: 0,
         };
         c.food = (0..FOOD_N).map(|_| c.spot()).collect();
         c
@@ -134,8 +137,8 @@ impl Car {
         }
     }
 
-    /// 走一步。yoked = B 这一步是否重抽。返回这一步是否重抽；能量归零的 A 返回 Err。
-    fn step(&mut self, yoked: bool, plast: f64, tau: f64) -> Result<bool, ()> {
+    /// 走一步。yoked = B 这一步是否跳。返回这一步是否跳。
+    fn step(&mut self, yoked: bool, plast: f64, tau: f64) -> bool {
         // 感知：两个传感器朝向左前、右前 45°。
         let mut s = [0.0f64; 2];
         for (i, side) in [1.0, -1.0].into_iter().enumerate() {
@@ -163,12 +166,13 @@ impl Car {
         self.y = (self.y + v * self.h.sin()).rem_euclid(SIZE);
 
         // 能量
-        let before = self.energy;
+        let mut intake = 0.0;
         self.energy -= DECAY;
         for k in 0..self.food.len() {
             let (fx, fy) = self.food[k];
             if delta(self.x, fx).hypot(delta(self.y, fy)) < EAT_R {
                 self.energy += FOOD_E;
+                intake += FOOD_E;
                 self.eaten += 1;
                 self.food[k] = self.spot();
             }
@@ -178,38 +182,35 @@ impl Car {
         // 什么时候重抽：四组唯一的区别
         let u = self.draw.uniform();
         let jump = match self.kind {
-            Kind::A | Kind::I => self.energy < THETA && u < plast * (THETA - self.energy) / THETA,
+            Kind::H => self.energy < THETA && u < plast * (THETA - self.energy) / THETA,
             Kind::B => yoked,
             Kind::R => {
-                self.rbar += (self.energy - before - self.rbar) / tau;
+                // 奖励 = 吃进的能量 − 消耗，不受能量上限截断（石堆 02 里 R 在吃饱时吃了这个亏）。
+                self.rbar += (intake - DECAY - self.rbar) / tau;
                 u < plast * (-self.rbar / DECAY).clamp(0.0, 1.0)
             }
         };
         if jump {
+            self.jumps += 1;
             // 在当前参数附近随机跳一步（Di Paolo 式），不是整组重抽：找到的好区域不会一下子全丢。
-            let size = param("JUMP", 0.3);
+            let size = param("JUMP", 1.0);
             for v in self.q.iter_mut() {
                 *v = (*v + size * self.draw.normal()).clamp(-SPAN, SPAN);
             }
         }
-        if self.kind == Kind::A && self.energy <= 0.0 {
-            return Err(());
-        }
-        Ok(jump)
+        jump
     }
 
-    /// 跑到稳定为止。返回 (用了多少步才进入稳定，None = 死了或超时；每一步是否重抽)。
+    /// 跑到稳定为止（B、R 用），返回进入稳定前用了多少步（None = 超时）。
     fn settle(&mut self, yoke: &[bool]) -> (Option<usize>, Vec<bool>) {
         let (plast, tau) = match self.kind {
-            Kind::R => (param("PLAST_R", 0.01), param("TAU", 1000.0)),
-            _ => (param("PLAST", 0.03), 0.0),
+            Kind::R => (param("PLAST_R", 0.01), param("TAU", 100.0)),
+            _ => (param("PLAST", 0.003), 0.0),
         };
         let (mut calm, mut jumps) = (0, vec![]);
         for t in 0..CAP + STABLE {
-            match self.step(yoke.get(t).copied().unwrap_or(false), plast, tau) {
-                Err(()) => return (None, jumps),
-                Ok(j) => jumps.push(j),
-            }
+            jumps.push(self.step(yoke.get(t).copied().unwrap_or(false), plast, tau));
+            self.steps_used = t + 1;
             calm = if self.energy >= THETA { calm + 1 } else { 0 };
             if calm >= STABLE {
                 return (Some(t + 1 - STABLE), jumps);
@@ -219,15 +220,33 @@ impl Car {
     }
 }
 
-/// 一个种子：四组各自学到稳定，再各自分三支施加扰动。返回 [组][0=学会, 1..=3 扰动] 的步数。
-fn run_seed(seed: u64) -> [[Option<usize>; 4]; 4] {
-    let mut out = [[None; 4]; 4];
-    let mut a = Car::new(Kind::A, seed);
-    let (learn_a, yoke0) = a.settle(&[]);
-    let mut yokes: Vec<Vec<bool>> = vec![vec![]; 3];
-    for (g, kind) in [Kind::A, Kind::B, Kind::R, Kind::I].into_iter().enumerate() {
-        let mut car = if kind == Kind::A { a.clone() } else { Car::new(kind, seed) };
-        let learned = if kind == Kind::A { learn_a } else { car.settle(&yoke0).0 };
+/// 一个种子：三组各自学到稳定，再各自分三支施加扰动。
+/// 返回 [组][0=学会, 1..=3 扰动] 的步数，以及自检用的 (H 跳的次数, B 在自己那段时间里应抄的次数, B 实际跳的次数, B 是否用完了记录)。
+fn run_seed(seed: u64) -> ([[Option<usize>; 4]; 3], Vec<(usize, usize, usize, bool)>) {
+    let mut out = [[None; 4]; 3];
+    let mut audit = vec![];
+    // H 先跑：学会阶段，再三个分支。保存它的状态（稳定那一刻）和每段的跳的记录。
+    let mut h = Car::new(Kind::H, seed);
+    let (learn_h, yoke0, h_stable) = settle_keep(&mut h);
+    out[0][0] = learn_h;
+    let mut yokes = vec![vec![]; 3];
+    if let Some(state) = &h_stable {
+        for k in 0..3 {
+            let mut c = state.clone();
+            c.perturb(k);
+            let (rec, jumps, _) = settle_keep(&mut c);
+            out[0][k + 1] = rec;
+            yokes[k] = jumps;
+        }
+    }
+    for (g, kind) in [(1, Kind::B), (2, Kind::R)] {
+        let mut car = Car::new(kind, seed);
+        let before = car.jumps;
+        let (learned, used) = (car.settle(&yoke0).0, car.steps_used);
+        if kind == Kind::B {
+            let owed = yoke0.iter().take(used).filter(|&&j| j).count();
+            audit.push((yoke0.iter().filter(|&&j| j).count(), owed, car.jumps - before, used > yoke0.len()));
+        }
         out[g][0] = learned;
         if learned.is_none() {
             continue;
@@ -235,14 +254,25 @@ fn run_seed(seed: u64) -> [[Option<usize>; 4]; 4] {
         for k in 0..3 {
             let mut c = car.clone();
             c.perturb(k);
-            let (rec, jumps) = c.settle(&yokes[k]);
-            if kind == Kind::A {
-                yokes[k] = jumps;
-            }
-            out[g][k + 1] = rec;
+            out[g][k + 1] = c.settle(&yokes[k]).0;
         }
     }
-    out
+    (out, audit)
+}
+
+/// H 专用：跑满整个窗口记录跳的时刻，同时保存它第一次稳定时的状态（扰动从这里开始）。
+fn settle_keep(h: &mut Car) -> (Option<usize>, Vec<bool>, Option<Car>) {
+    let plast = param("PLAST", 0.003);
+    let (mut calm, mut jumps, mut done, mut snap) = (0, vec![], None, None);
+    for t in 0..CAP + STABLE {
+        jumps.push(h.step(false, plast, 0.0));
+        calm = if h.energy >= THETA { calm + 1 } else { 0 };
+        if done.is_none() && calm >= STABLE {
+            done = Some(t + 1 - STABLE);
+            snap = Some(h.clone());
+        }
+    }
+    (done, jumps, snap)
 }
 
 /// 单边置换检验：a 的步数是否系统性地少于 b。
@@ -268,7 +298,7 @@ fn main() {
     match args.first().map(String::as_str) {
         Some("calib") => {
             for seed in 1..=10 {
-                let mut c = Car::new(Kind::B, seed); // B 不给重抽信号 = 参数冻结
+                let mut c = Car::new(Kind::B, seed); // B 不给跳的信号 = 参数冻结
                 if let Ok(v) = std::env::var("INIT") {
                     let v: Vec<f64> = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
                     if v.len() == 3 {
@@ -276,25 +306,36 @@ fn main() {
                     }
                 }
                 for _ in 0..5000 {
-                    let _ = c.step(false, 0.0, 1.0);
+                    c.step(false, 0.0, 1.0);
                 }
                 print!("{} ", c.eaten);
             }
             println!("（5000 步约需 {:.0} 块）", 5000.0 * DECAY / FOOD_E);
         }
         Some("tune") => {
-            let kind = match args.get(1).map(String::as_str) {
-                Some("R") => Kind::R,
-                Some("I") => Kind::I,
-                _ => Kind::A,
+            let learned: Vec<usize> = match args.get(1).map(String::as_str) {
+                Some("R") => (101..=120).filter_map(|s| Car::new(Kind::R, s).settle(&[]).0).collect(),
+                _ => (101..=120).filter_map(|s| settle_keep(&mut Car::new(Kind::H, s)).0).collect(),
             };
-            let mut v: Vec<usize> = (101..=120).filter_map(|s| Car::new(kind, s).settle(&[]).0).collect();
+            let mut v = learned;
             v.sort();
-            println!("{kind:?} 学会 {}/20，用时中位数 {:?}", v.len(), v.get(v.len() / 2));
+            println!("学会 {}/20，用时中位数 {:?}", v.len(), v.get(v.len() / 2));
+        }
+        Some("check") => {
+            // 设计自检 1、2：B 实际跳的次数 = 它那段时间里 H 跳的次数；B 从不用完 H 的记录。
+            let mut ok = true;
+            for seed in 101..=120 {
+                let (_, audit) = run_seed(seed);
+                for (h_total, owed, done, ran_out) in audit {
+                    println!("种子 {seed}：H 一共跳 {h_total} 次，B 那段时间应抄 {owed} 次，实际跳 {done} 次，记录用完：{ran_out}");
+                    ok &= owed == done && !ran_out;
+                }
+            }
+            println!("自检 1、2：{}", if ok { "通过" } else { "未通过" });
         }
         _ => {
-            let seeds: Vec<u64> = (1001..=1100).collect();
-            let all: Vec<_> = seeds.iter().map(|&s| run_seed(s)).collect();
+            let seeds: Vec<u64> = (2001..=2100).collect();
+            let all: Vec<_> = seeds.iter().map(|&s| run_seed(s).0).collect();
             let fail = CAP + 1;
             let col = |g: usize, k: usize| -> Vec<usize> { all.iter().map(|r| r[g][k].unwrap_or(fail)).collect() };
             let ok = |g: usize, k: usize| all.iter().filter(|r| r[g][k].is_some()).count();
@@ -305,26 +346,25 @@ fn main() {
                 if m > CAP { "未恢复".to_string() } else { m.to_string() }
             };
             println!("{} 个种子。成功数（中位步数）", seeds.len());
-            println!("{:<12} {:>16} {:>16} {:>16} {:>16}", "", "A 维持自己", "B 配对", "R 追求奖励", "I 不死的A");
+            println!("{:<12} {:>16} {:>16} {:>16}", "", "H 看自己的状态", "B′ 配对", "R′ 看奖励");
             for k in 0..4 {
                 let name = if k == 0 { "初始学会" } else { PERTURB[k - 1] };
                 print!("{name:<12}");
-                for g in 0..4 {
+                for g in 0..3 {
                     print!(" {:>8}（{:>6}）", ok(g, k), med(col(g, k)));
                 }
                 println!();
             }
-            let (mut manip, mut claim) = (0, 0);
-            println!("\n扰动          A 快于 B 的 p   A 快于 R 的 p   （探索）A 快于 I 的 p   I 快于 R 的 p");
+            let (mut vs_b, mut vs_r) = (0, 0);
+            println!("\n扰动          H 快于 B′ 的 p   H 快于 R′ 的 p");
             for k in 1..4 {
-                let (ab, ar) = (perm_test(&col(0, k), &col(1, k)), perm_test(&col(0, k), &col(2, k)));
-                let (ai, ir) = (perm_test(&col(0, k), &col(3, k)), perm_test(&col(3, k), &col(2, k)));
-                manip += (ab < 0.05) as usize;
-                claim += (ar < 0.05) as usize;
-                println!("{:<12} {ab:>12.4} {ar:>14.4} {ai:>20.4} {ir:>14.4}", PERTURB[k - 1]);
+                let (hb, hr) = (perm_test(&col(0, k), &col(1, k)), perm_test(&col(0, k), &col(2, k)));
+                vs_b += (hb < 0.05) as usize;
+                vs_r += (hr < 0.05) as usize;
+                println!("{:<12} {hb:>12.4} {hr:>14.4}", PERTURB[k - 1]);
             }
-            println!("\n操纵检查（A 明显快于 B 的扰动 ≥ 2 种）：{}", if manip >= 2 { "通过" } else { "未通过，实验无效" });
-            println!("论断（A 明显快于 R 的扰动 ≥ 2 种）：{}", if claim >= 2 { "站住" } else { "被推翻" });
+            println!("\nH 明显快于 B′ 的扰动：{vs_b}/3；明显快于 R′：{vs_r}/3");
+            println!("论断（两项都 ≥ 2）：{}", if vs_b >= 2 && vs_r >= 2 { "站住" } else { "被推翻" });
         }
     }
 }

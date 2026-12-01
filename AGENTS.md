@@ -41,3 +41,4 @@ becoming/
 - 石堆 01（`stones/01-algorithm`）：论断"意识是一种算法"，已和已有理论对照；待回答"大模型缺的是哪一块算法"。
 - 石堆 01 实验程序：`crates/sandbox`（`cargo run -p sandbox --release -- check | run | report`，需要本机 Ollama 和 qwen3.6:35b-a3b）。2026-12-02 已在 Ubuntu 主机跑完 5 组：按预注册判定论断没站住；操纵检查显示冻住的大模型分不出"能量是否取决于自己"，实验对这个载体无效。下一步石堆 02：换成会在一生中学习的小智能体。
 - 石堆 02（`stones/02-self-structure`）：实验 `crates/selfkeep`（`cargo run -p selfkeep --release`，约 1 秒）。第一轮和 02b 都按预注册判定无效；数据显示"只有一条命"是纯负担（不死的 A 远好于 A），可能起作用的是"学习由自己内部状态的偏离开关、有够了的状态"。下一步石堆 03 候选：I 对比不截断的奖励学习 R′ 和配对 I 的 B′。
+- 石堆 03（`stones/03-homeostasis`）：论断"由自己的状态决定什么时候改变自己"；H / 配对 B′ / 不截断奖励 R′，三组都不死；`crates/selfkeep` 现在是 03 的版本（02 的代码在提交 7fe9da1），`-- check` 做设计自检。
