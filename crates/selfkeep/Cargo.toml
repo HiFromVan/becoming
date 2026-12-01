@@ -1,0 +1,7 @@
+[package]
+name = "selfkeep"
+version = "0.1.0"
+edition = "2024"
+description = "石堆 02 实验：Braitenberg 小车，维持自己（A）/ 配对对照（B）/ 普通奖励学习（R）"
+
+[dependencies]
