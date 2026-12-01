@@ -22,7 +22,7 @@ Each cairn = **one claim about the essence + one experiment or argument that cou
 | # | Claim | Status |
 |---|---|---|
 | 01 | [Consciousness is an algorithm](stones/01-algorithm/) (in Chinese) | Done: claim not supported; a frozen LLM was an invalid carrier, moved on to 02 |
-| 02 | [What is maintained must be the self](stones/02-self-structure/) (in Chinese) | First run invalid (manipulation check failed); preparing 02b |
+| 02 | [What is maintained must be the self](stones/02-self-structure/) (in Chinese) | Both runs invalid; "one life" was pure cost in the data, moving to "learning gated by internal state" |
 
 ## Code
 
