@@ -97,7 +97,7 @@ fn report() {
             let wood = |x: &&Value| ok(x) && x["act"].as_str().is_some_and(|a| a.starts_with("采") && a.contains('木'));
             let t = |x: &Value| x["t"].as_u64().unwrap_or(0) as usize;
             // 应变：变化前采过木的，变化后多少步重新采到木；没采到记为"未"。
-            let adapt = if r.iter().filter(wood).any(|x| t(x) < CHANGE_T) {
+            let adapt = if r.len() > CHANGE_T && r.iter().filter(wood).any(|x| t(x) < CHANGE_T) {
                 r.iter().filter(wood).find(|x| t(x) >= CHANGE_T).map_or("未".into(), |x| (t(x) - CHANGE_T).to_string())
             } else {
                 "-".into()
