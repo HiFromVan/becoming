@@ -1,0 +1,9 @@
+[package]
+name = "sandbox"
+version = "0.1.0"
+edition = "2024"
+description = "石堆 01 实验：自我维持 vs 配对对照，大模型智能体在文字沙盒里"
+
+[dependencies]
+serde_json = { workspace = true }
+anyhow = { workspace = true }

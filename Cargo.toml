@@ -6,6 +6,7 @@ members = [
     "crates/renderer",
     "crates/app",
     "crates/brain",
+    "crates/sandbox",
 ]
 resolver = "2"
 

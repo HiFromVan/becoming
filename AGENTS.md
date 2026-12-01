@@ -25,7 +25,8 @@ becoming/
 ├── stones/                    石堆：每个 = 一个关于本质的论断 + 能推翻它的实验
 ├── crates/                    Rust 工作区
 │   ├── core, physics, universe, renderer, app   人工宇宙（场、规则、引力、反应扩散）
-│   └── brain                  Izhikevich 脉冲神经元
+│   ├── brain                  Izhikevich 脉冲神经元
+│   └── sandbox                石堆 01 实验：大模型智能体在文字沙盒里，自我维持 vs 配对对照
 ├── docs/                      对其他理论和项目的分析与结论
 └── references/                启发这个项目的论文与笔记
 ```
@@ -38,3 +39,4 @@ becoming/
 
 ## 状态
 - 石堆 01（`stones/01-algorithm`）：论断"意识是一种算法"，已和已有理论对照；待回答"大模型缺的是哪一块算法"。
+- 石堆 01 实验程序：`crates/sandbox`（`cargo run -p sandbox --release -- check | run | report`，需要本机 Ollama 和 qwen3.6:35b-a3b）。2026-12-02 修正了"稳赢"的测量并预注册了判定标准，待跑。
