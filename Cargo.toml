@@ -8,6 +8,7 @@ members = [
     "crates/brain",
     "crates/sandbox",
     "crates/selfkeep",
+    "crates/selfworld",
 ]
 resolver = "2"
 

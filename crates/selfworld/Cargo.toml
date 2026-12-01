@@ -1,0 +1,7 @@
+[package]
+name = "selfworld"
+version = "0.1.0"
+edition = "2024"
+description = "石堆 04 实验：分清我和世界（比较器模型 S / 不分 S0 / 不建模 R′）"
+
+[dependencies]
