@@ -1,7 +1,0 @@
-// Becoming 展示网站：Cloudflare Workers 静态资源托管（只上传 public/）
-{
-  "name": "becoming-site",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
-  "routes": [{ "pattern": "becoming.vmadethis.com", "custom_domain": true }]
-}
