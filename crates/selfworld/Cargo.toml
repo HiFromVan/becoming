@@ -5,3 +5,7 @@ edition = "2024"
 description = "石堆 04 实验：分清我和世界（比较器模型 S / 不分 S0 / 不建模 R′）"
 
 [dependencies]
+
+[lib]
+# rlib：给命令行实验用；cdylib：编译成 WebAssembly 给网页用
+crate-type = ["rlib", "cdylib"]
