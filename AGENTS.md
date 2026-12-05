@@ -42,6 +42,7 @@ becoming/
 - 神经元：`cargo run -p brain`
 
 ## 展示网站
+- 本机上 becoming 和主页、play 放在同一个上层文件夹，统计、部署等共用规则见上层 `../AGENTS.md`。
 - 本地预览：`python3 -m http.server 8767 -d site/public`
 - 部署：`cd site && env -u HTTPS_PROXY -u https_proxy npx wrangler deploy`（需作者同意）
 - 石堆有新结论时，同步更新 `site/public/index.html` 的石堆部分；前沿条目在同一文件的 `FRONTS` 数组里，每条必须附原始出处。
