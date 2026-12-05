@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Becoming · 物质在什么时候开始感知自身</title>
+<meta name="description" content="一个关于意识本质的开放研究：自主意识是什么，能不能在机器里实现。每一步都是一个论断加一个能推翻它的实验。">
+<meta name="theme-color" content="#04050a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Becoming · 物质在什么时候开始感知自身">
+<meta property="og:description" content="一个关于意识本质的开放研究：自主意识是什么，能不能在机器里实现。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2304050a'/><ellipse cx='50' cy='74' rx='30' ry='8' fill='%23c8bca8'/><ellipse cx='50' cy='58' rx='22' ry='7' fill='%23c8bca8'/><ellipse cx='50' cy='44' rx='15' ry='6' fill='%23c8bca8'/><ellipse cx='50' cy='32' rx='9' ry='5' fill='%23ffcf7a'/></svg>">
+<link rel="stylesheet" href="/site.css">
+<style>
+  /* 开场 */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 90px 20px 60px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(48px, 11vw, 132px); letter-spacing: .32em; margin-right: -.32em; font-weight: 700; line-height: 1.1;
+    background: linear-gradient(180deg, #fff 30%, #c9bfae); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .zh { font-family: var(--serif); letter-spacing: 1em; margin-right: -1em; color: var(--dim); margin-top: 6px; }
+  .hero blockquote, .hero .q, .hero .zh { text-shadow: 0 0 12px #04050a, 0 0 4px #04050a; }
+  .hero blockquote { font-family: var(--serif); font-size: clamp(17px, 2.3vw, 22px); line-height: 2; max-width: 680px; margin: 42px auto 0; color: #d8d3c8; }
+  .hero .q { margin-top: 30px; font-size: clamp(15px, 1.8vw, 17px); color: var(--dim); max-width: 560px; }
+  .hero .cta { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .scroll-hint { margin-top: 56px; font-size: 13px; color: var(--dim); letter-spacing: .2em; animation: float 2.4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(6px); opacity: .5; } }
+
+  /* 从宇宙到意识 */
+  .chapter { min-height: 100vh; display: flex; align-items: center; padding: 80px 0; }
+  .chapter .card { width: min(460px, 100%); }
+  .chapter .when { font-size: 13px; color: var(--gold); letter-spacing: .15em; }
+  .chapter .cal { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .chapter h2 { margin: 10px 0 16px; }
+  .chapter p { color: #d4cfc4; }
+  .chapter .ask { margin-top: 18px; padding-left: 14px; border-left: 2px solid var(--cyan); color: var(--cyan); font-family: var(--serif); font-size: 18px; }
+  .calbar { position: relative; height: 6px; border-radius: 3px; background: rgba(233,230,223,.12); margin-top: 22px; overflow: visible; }
+  .calbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #7ee6ff, #ffcf7a); }
+  .calbar b { position: absolute; top: -4px; width: 2px; height: 14px; background: #fff; }
+  .calbar + small { display: block; font-size: 12px; color: var(--dim); margin-top: 6px; }
+
+  section.block { padding: 110px 0; }
+  .block .head { max-width: 720px; margin-bottom: 40px; }
+  .block .head p { color: var(--dim); margin-top: 14px; }
+
+  /* 初衷 */
+  .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; }
+  .why .two-q { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.9; }
+  .why .two-q span { color: var(--dim); font-size: 14px; font-family: var(--sans); display: block; margin-top: 2px; }
+  .why ol { padding-left: 1.2em; } .why li + li { margin-top: 10px; }
+  .why li b { color: var(--gold); font-weight: 600; }
+  .method { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .method .panel h3 { font-size: 19px; margin-bottom: 8px; }
+  .method .panel p { font-size: 15px; color: #cfcabe; }
+
+  /* 石堆 */
+  .stones { display: grid; gap: 20px; }
+  .stone { display: grid; grid-template-columns: 88px 1fr; gap: 22px; }
+  .stone .no { font-family: var(--serif); font-size: 46px; line-height: 1; color: rgba(233,230,223,.28); }
+  .stone h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .stone .claim { font-family: var(--serif); color: #fff; font-size: 17px; margin: 10px 0 14px; }
+  .stone dl { display: grid; grid-template-columns: 5.6em 1fr; gap: 6px 14px; font-size: 15px; }
+  .stone dt { color: var(--dim); } .stone dd { color: #d4cfc4; }
+  .stone .num { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .summary { margin-top: 26px; border-color: rgba(255,207,122,.35); }
+  .summary h3 { color: var(--gold); margin-bottom: 10px; }
+
+  /* 实验室 */
+  .labs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .lab { display: block; border: 1px solid var(--faint); color: var(--ink); transition: .2s; }
+  .lab:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .lab .ic { font-size: 30px; }
+  .lab h3 { font-size: 19px; margin: 8px 0 6px; }
+  .lab p { font-size: 14px; color: var(--dim); }
+  .lab .go { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--gold); }
+  .lab.big { grid-column: span 2; border-color: rgba(126,230,255,.4); }
+  .lab.big .go { color: var(--cyan); }
+
+  /* 前沿 */
+  .front-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .front-tabs button { font: inherit; font-size: 14px; color: var(--dim); background: rgba(8,10,18,.6); border: 1px solid var(--faint); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  .front-tabs button.on { color: #111; background: var(--gold); border-color: var(--gold); }
+  .fronts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .front { display: flex; flex-direction: column; gap: 8px; }
+  .front .meta { font-size: 12px; color: var(--dim); letter-spacing: .05em; display: flex; justify-content: space-between; gap: 10px; }
+  .front .meta .tag { color: var(--cyan); }
+  .front h3 { font-size: 18px; }
+  .front p { font-size: 14.5px; color: #cfcabe; }
+  .front .rel { font-size: 14px; color: var(--gold); border-left: 2px solid rgba(255,207,122,.5); padding-left: 10px; }
+  .front .src { font-size: 13px; margin-top: auto; padding-top: 6px; }
+  .front .src a { margin-right: 12px; }
+  .note { font-size: 13px; color: var(--dim); margin-top: 18px; }
+
+  /* 书架 */
+  .shelf { columns: 2 320px; column-gap: 34px; }
+  .book { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid var(--faint); }
+  .book b { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+  .book span { color: var(--dim); font-size: 13px; margin-left: 6px; }
+  .book p { font-size: 14px; color: #cfcabe; margin-top: 4px; }
+
+  @media (max-width: 860px) {
+    .why, .method { grid-template-columns: 1fr; }
+    .lab.big { grid-column: auto; }
+    .stone { grid-template-columns: 1fr; gap: 6px; }
+    .stone .no { font-size: 32px; }
+    .chapter { align-items: flex-end; padding: 52vh 0 40px; }
+    .chapter .card { margin: 0 auto; background: rgba(8,10,18,.82); }
+  }
+  @media (max-width: 520px) {
+    .hero h1 { letter-spacing: .14em; margin-right: -.14em; font-size: 44px; }
+    .fronts { grid-template-columns: 1fr; }
+    .stone dl { grid-template-columns: 1fr; gap: 0; } .stone dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav class="top">
+  <a class="logo" href="#top">BECOMING</a>
+  <div class="links">
+    <a href="#why">初衷</a>
+    <a href="#stones">石堆</a>
+    <a href="#lab">实验室</a>
+    <a href="#frontier">前沿</a>
+    <a class="opt" href="#shelf">书架</a>
+    <a class="opt" href="https://github.com/HiFromVan/becoming">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="top" data-stage="chaos">
+  <h1>BECOMING</h1>
+  <div class="zh">成为</div>
+  <blockquote>
+    138 亿年前，没有生命，没有意识，没有观察者，只有方程在运行。<br>
+    然后某个时刻，物质开始感知自身。<br>没有人知道那个时刻是怎么发生的。
+  </blockquote>
+  <p class="q">一个公开进行的研究：<b style="color:var(--ink)">自主意识的本质是什么，能不能在机器里实现。</b></p>
+  <div class="cta">
+    <a class="btn solid" href="#c1">从头看一遍 ↓</a>
+    <a class="btn" href="#stones">直接看研究进展</a>
+  </div>
+  <div class="scroll-hint">往下滑 · 138 亿年</div>
+</header>
+
+<main>
+  <!-- 从宇宙到意识：每一章对应背景的一种形态 -->
+  <section class="chapter" id="c1" data-stage="chaos" data-side="right">
+    <div class="wrap"><div class="card panel">
+      <div class="when">138 亿年前 · 大爆炸</div>
+      <div class="cal">把宇宙历史压成一年：1 月 1 日 0 点</div>
+      <h2>只有方程在运行</h2>
+      <p>没有生命，没有意识，只有粒子和几条物理定律。后来发生的一切，好像都已经写在这几条定律里，又好像一条都没写。</p>
+      <div class="calbar"><i style="width:0.3%"></i><b style="left:0"></b></div><small>宇宙日历 · 1 月 1 日</small>
+    </div></div>
+  </section>
+
+  <section class="chapter" data-stage="galaxy" data-side="right">
+    <div class="wrap"><div class="card panel">
+      <div class="when">约 46 亿年前 · 太阳</div>
+      <div class="cal">宇宙日历：8 月底</div>
+      <h2>引力不需要任何意图</h2>
+      <p>银河系一条旋臂上，一团气体塌缩成一颗普通的恒星。没有谁设计，引力自己就能把混沌聚成结构。</p>
+      <p class="muted">简单规则长出复杂结构，这件事在宇宙里到处都在发生。</p>
+      <div class="calbar"><i style="width:66.6%"></i><b style="left:66.6%"></b></div><small>宇宙日历 · 8 月底</small>
+    </div></div>
+  </section>
+
+  <section class="chapter" data-stage="cell" data-side="right">
+    <div class="wrap"><div class="card panel">
+      <div class="when">约 38 亿年前 · 第一个细胞</div>
+      <div class="cal">宇宙日历：9 月下旬</div>
+      <h2>物质第一次有了要维持的东西</h2>
+      <p>一些分子开始复制自己，又用一层膜把"里面"和"外面"隔开。从这一刻起，物质有了必须维持的状态：不维持，就会散掉。</p>
+      <div class="ask">物质在什么条件下，从死的变成活的？</div>
+      <div class="calbar"><i style="width:72.5%"></i><b style="left:72.5%"></b></div><small>宇宙日历 · 9 月下旬</small>
+    </div></div>
+  </section>
+
+  <section class="chapter" data-stage="neuro" data-side="right">
+    <div class="wrap"><div class="card panel">
+      <div class="when">约 6 亿年前 · 神经元</div>
+      <div class="cal">宇宙日历：12 月中旬</div>
+      <h2>细胞开始用电说话</h2>
+      <p>细胞学会用电脉冲互相传信号。几百亿个这样的开关连在一起，某一天，其中一团开始问：我是谁？</p>
+      <div class="ask">活的东西在什么条件下，开始知道自己活着？</div>
+      <div class="calbar"><i style="width:95.7%"></i><b style="left:95.7%"></b></div><small>宇宙日历 · 12 月中旬</small>
+    </div></div>
+  </section>
+
+  <section class="chapter" data-stage="globe" data-side="right">
+    <div class="wrap"><div class="card panel">
+      <div class="when">约 1 万年前 · 文明</div>
+      <div class="cal">宇宙日历：12 月 31 日，最后 30 秒</div>
+      <h2>最后半分钟</h2>
+      <p>农业、文字、城市、电、互联网。如果把宇宙的历史压成一年，整个人类文明只占最后半分钟。</p>
+      <p>计算机出现在最后 0.2 秒。</p>
+      <div class="calbar"><i style="width:99.999%"></i><b style="left:99.999%"></b></div><small>宇宙日历 · 午夜前 30 秒</small>
+    </div></div>
+  </section>
+
+  <section class="chapter" data-stage="eye" data-side="right">
+    <div class="wrap"><div class="card panel">
+      <div class="when">现在 · 机器开始说话</div>
+      <div class="cal">宇宙日历：午夜的钟声里</div>
+      <h2>它知道自己存在吗？</h2>
+      <p>机器能写诗、写代码、通过考试，甚至会说"我觉得"。但它知道自己存在吗？</p>
+      <p>没有人知道。我们甚至还说不清，人自己的意识是怎么回事。</p>
+      <div class="ask">如果意识是一种算法，现在的大模型缺的是哪一块？</div>
+    </div></div>
+  </section>
+
+  <!-- 初衷 -->
+  <section class="block" id="why" data-stage="eye" data-dim="0.35">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Why</div>
+        <h2>初衷</h2>
+        <p>Becoming 只问一个问题，拆成两半。</p>
+      </div>
+      <div class="why">
+        <div class="panel two-q">
+          ① 物质在什么条件下，从死的变成活的？<span>生命：从化学反应到"有要维持的自己"</span>
+          <br>② 活的东西在什么条件下，开始知道自己活着？<span>意识：从"活着"到"知道自己活着"</span>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:10px">出发点</h3>
+          <ol>
+            <li><b>意识是一种算法。</b>抛开神经元、血肉这些表象，剩下的是一种处理信息的方式。同一种算法换任何材料运行，应该得到同样的东西。</li>
+            <li><b>从第一性原理出发。</b>先看清已有理论（全局工作空间、自由能原理、整合信息论、自创生……）各自断在哪里，再提自己的论断。</li>
+            <li><b>找本质，不堆规模。</b>要找的是少量、自洽、没有特例的规则，而不是更大的模型和更多的调参。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="method">
+        <div class="panel"><h3>🪨 石堆</h3><p>走在没有路的地方，每走一段就垒一个石堆，标记"到过这里、看到了什么"。每个石堆 = <b>一个关于本质的论断 + 一个能推翻它的实验</b>。</p></div>
+        <div class="panel"><h3>📌 预注册</h3><p>实验跑之前，先把"什么结果算论断站住、什么算被推翻"写死并提交，跑完不许改标准、不许追加样本。这样才不会骗自己。</p></div>
+        <div class="panel"><h3>🧾 如实记录</h3><p>推不翻，才往下走。被推翻了，就写清楚错在哪、学到了什么。到目前为止的四个石堆，全部被推翻或判定无效，下面一个个说。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 石堆 -->
+  <section class="block" id="stones" data-stage="cairn" data-dim="0.4">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Cairns</div>
+        <h2>石堆：走过的路</h2>
+        <p>每一个都可以在仓库里完整复现：代码、预注册、原始数据、结论。</p>
+      </div>
+      <div class="stones">
+        <article class="stone panel">
+          <div class="no">01</div>
+          <div>
+            <h3>意识是一种算法 <span class="badge invalid">实验无效 · 论断未站住</span></h3>
+            <div class="claim">「自主 = 有一个只能靠自己的行动去维持的状态，不维持就会消失。」</div>
+            <dl>
+              <dt>做了什么</dt><dd>让本机运行的开源大模型在一个文字小世界里生活。A 组的"能量"只能靠自己的行动补充，B 组的能量曲线逐步照抄 A，和自己做什么无关（配对对照）。跑了 5 组。</dd>
+              <dt>看到了什么</dt><dd>两组的行为几乎一样。B 和 A 一样相信"吃果子补能量"，一样去吃，尽管 B 的能量和吃不吃毫无关系。有一组里 A 一次都没吃，两组的每一步动作完全相同。</dd>
+              <dt>学到了</dt><dd>权重冻住的大模型不会被自己行动的后果改变，它按人类常识行事。"自我维持"只存在于外面的程序里，进不到模型里面。<b style="color:var(--gold)">它缺的可能不是"自我维持"，而是更底层的"被自己行动的后果改变"。</b></dd>
+            </dl>
+          </div>
+        </article>
+        <article class="stone panel">
+          <div class="no">02</div>
+          <div>
+            <h3>维持的必须是自己 <span class="badge invalid">两轮实验均无效</span></h3>
+            <div class="claim">「系统维持的是它自己的结构；维持失败时，被打乱的正是它自己。没有外部奖励，只有一条命。」</div>
+            <dl>
+              <dt>做了什么</dt><dd>换成最简单的 Braitenberg 小车（两个眼睛、两个轮子，几个数决定全部行为），在一生中学习。比较"维持自己、会死"的小车、配对对照，和普通的奖励学习。</dd>
+              <dt>看到了什么</dt><dd>按预先写好的检查，两轮实验都无效。但数据里有一个清楚的信号：<b style="color:var(--gold)">"只有一条命"是纯负担</b>，同样的小车不会死时表现好得多。</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="stone panel">
+          <div class="no">03</div>
+          <div>
+            <h3>由自己的状态决定何时改变自己 <span class="badge refuted">被推翻</span></h3>
+            <div class="claim">「自主的必要部分：系统按自己内部状态偏离'够了'的程度，决定什么时候改变自己。」</div>
+            <dl>
+              <dt>做了什么</dt><dd>三组小车只差"什么时候改参数"：看自己的能量水平（H）、时机随机的配对（B′）、看最近的平均奖励（R′）。100 个新种子，三种扰动。</dd>
+              <dt>看到了什么</dt><dd>左右轮对调后恢复的数量：H <span class="num">29</span>，B′ <span class="num">3</span>，R′ <span class="num">76</span>。普通奖励学习远远胜过"看自己的状态"。</dd>
+              <dt>学到了</dt><dd>有用的是"改变由自己行动的后果来开关"，信号叫"状态"还是"奖励"无所谓。01–03 合起来，每一种"自己"都还原成了强化学习。这条线到此为止。</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="stone panel">
+          <div class="no">04</div>
+          <div>
+            <h3>分清我和世界 <span class="badge refuted">被推翻</span></h3>
+            <div class="claim">「'知道自己'的最小形式 = 能把'我变了'和'世界变了'分开，并因此用不同方式应对。」</div>
+            <dl>
+              <dt>做了什么</dt><dd>给小车加上本体感觉和"自我模型"（预测自己的指令会让身体怎么动）。一组分清"我"和"世界"，一组不分，一组没有自我模型。四种扰动。</dd>
+              <dt>看到了什么</dt><dd>右轮反转后：没有自我模型的 <span class="num">0</span>/100 恢复，有的 <span class="num">84</span>～<span class="num">88</span>/100。但"分清我和世界"的没有比"不分"更好，水流下不分的反而略好。</dd>
+              <dt>学到了</dt><dd>要把动作做对，只需要知道"我发这个指令会有什么后果"，不需要知道后果是我造成的还是世界造成的。</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+      <div class="panel summary">
+        <h3>四个石堆合起来</h3>
+        <p>自我维持、只有一条命、自己的状态，都被还原成"从后果中学习"；分清我和世界，被还原成"预测自己动作的后果"。<b>在单一、不变的小世界里，"自己"这个概念没有任何行为上的用处。</b></p>
+        <p>如果"自己"有用，它的用处只可能出现在<b style="color:var(--gold)">情境会变、知识要带到别处去</b>的地方：我的身体跟着我走，世界的影响留在原地，只有分清了，换个地方时才知道该带走什么。下一个石堆从这里开始。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实验室 -->
+  <section class="block" id="lab" data-stage="neuro" data-dim="0.4">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Lab</div>
+        <h2>实验室：亲手试一试</h2>
+        <p>仓库里的实验和小宇宙，搬到了网页上。</p>
+      </div>
+      <div class="labs">
+        <a class="lab panel big" href="/lab/vehicle/">
+          <div class="ic">🚗</div>
+          <h3>小车实验 · 石堆 04 网页版</h3>
+          <p>三辆小车在同一个世界里学会找食物。等它们学会了，你来搞破坏：把右轮反过来装、加一股水流、把轮子左右对调，看谁能自己恢复。没有自我模型的那辆，右轮一反就再也回不来了。</p>
+          <span class="go">进入实验 →</span>
+        </a>
+        <a class="lab panel" href="https://vmadethis.com/patterns/">
+          <div class="ic">🐆</div>
+          <h3>斑纹生成器</h3>
+          <p>图灵 1952 年的反应扩散：两种化学物质互相反应，长出豹纹、斑马纹和珊瑚。</p>
+          <span class="go">去玩 →</span>
+        </a>
+        <a class="lab panel" href="https://vmadethis.com/life/">
+          <div class="ic">🦠</div>
+          <h3>生命游戏</h3>
+          <p>康威 1970 年的四条规则，长出会飞的滑翔机和会自己复制的结构。</p>
+          <span class="go">去玩 →</span>
+        </a>
+        <a class="lab panel" href="https://vmadethis.com/gravity/">
+          <div class="ic">🪐</div>
+          <h3>引力弹弓</h3>
+          <p>只有引力一条规则：扔出行星，看它绕着恒星转，或者一头撞上去。</p>
+          <span class="go">去玩 →</span>
+        </a>
+        <a class="lab panel" href="https://github.com/HiFromVan/becoming">
+          <div class="ic">🦀</div>
+          <h3>源代码</h3>
+          <p>所有实验都是 Rust 写的，一条命令就能完整复现，大多数一秒内跑完。</p>
+          <span class="go">GitHub →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 前沿 -->
+  <section class="block" id="frontier" data-stage="galaxy" data-dim="0.35">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Frontier · 2026-12</div>
+        <h2>前沿：世界在哪里</h2>
+        <p>和这个问题相关的最新研究：意识、机器的心智、人工生命、宇宙中的生命，以及 AI 本身跑得有多快。每条都附原始出处。</p>
+      </div>
+      <div class="front-tabs" id="tabs"></div>
+      <div class="fronts" id="fronts"></div>
+      <p class="note">只整理到能查到出处的程度；标"摘要"的只读过摘要和公开报道，未读全文。如有错误，欢迎在 GitHub 上指出。</p>
+    </div>
+  </section>
+
+  <!-- 书架 -->
+  <section class="block" id="shelf" data-stage="chaos" data-dim="0.45">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Shelf</div>
+        <h2>书架</h2>
+        <p>每一本都曾让人停下来想了很久。</p>
+      </div>
+      <div class="shelf">
+        <div class="book"><b>The Chemical Basis of Morphogenesis</b><span>Alan Turing · 1952</span><p>反应扩散的起源。图灵也是第一个用数学解释生命纹路的人。</p></div>
+        <div class="book"><b>Design for a Brain</b><span>W. Ross Ashby · 1952</span><p>超稳定：关键变量出界时，系统随机改变自己，直到重新稳定。石堆 02、03 的源头。</p></div>
+        <div class="book"><b>Game of Life</b><span>John Conway · 1970</span><p>最简单的涌现系统：几条规则，无限的可能。</p></div>
+        <div class="book"><b>Gödel, Escher, Bach</b><span>Douglas Hofstadter · 1979</span><p>意识如何从没有意识的东西里涌现。</p></div>
+        <div class="book"><b>Homeostatic adaptation to inversion of the visual field</b><span>Ezequiel Di Paolo · 2000</span><p>内部失稳时才开启学习，机器人在视野左右颠倒后自己恢复。</p></div>
+        <div class="book"><b>A New Kind of Science</b><span>Stephen Wolfram · 2002</span><p>简单规则如何产生不可预测的复杂性。</p></div>
+        <div class="book"><b>Resilient Machines Through Continuous Self-Modeling</b><span>Bongard, Zykov, Lipson · 2006</span><p>会给自己建模的机器人，断了一条腿还能重新学会走路。石堆 04 的对照。</p></div>
+        <div class="book"><b>Integrated Information Theory</b><span>Giulio Tononi</span><p>给意识下数学定义的尝试。</p></div>
+        <div class="book"><b>Lenia</b><span>Bert Chan · 2019</span><p>连续版的生命游戏，长出了像生命一样移动的东西。</p></div>
+        <div class="book"><b>Primordial Particle System</b><span>Schmickl 等 · 2016</span><p>极简的粒子规则，涌现出类似细胞的结构。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-stage="cairn" data-dim="0.6">
+  <div class="wrap">
+    <p class="serif" style="font-size:20px;color:var(--ink)">下一个石堆正在垒。</p>
+    <p style="margin-top:10px">Becoming 是一个公开的研究仓库 · <a href="https://github.com/HiFromVan/becoming">GitHub</a> · 最后更新 2026-12-05</p>
+    <p style="margin-top:6px"><a href="https://vmadethis.com">v made this</a></p>
+  </div>
+</footer>
+
+<script>
+// 前沿研究条目：改这里就能更新页面
+const FRONTS = [
+  { tag: '意识科学', date: '2025-04', title: '两大意识理论正面对决，谁都没赢', where: 'Nature · Cogitate 联盟',
+    text: '整合信息论和全局神经工作空间理论的支持者一起，事先写死各自的预测，再用 256 名被试、三种脑成像方法检验。结果两种理论都有预测对的部分，但各自的核心主张都受到了严重挑战。',
+    rel: '和石堆一样的做法：跑之前写死预测，让理论真的有机会被推翻。',
+    src: [['论文', 'https://pubmed.ncbi.nlm.nih.gov/40307561/']] },
+  { tag: '机器心智', date: '2025-10', title: '大模型能察觉自己"脑子里"被塞进了一个念头吗', where: 'Anthropic · Jack Lindsey',
+    text: '直接往模型内部注入代表某个概念的激活，再问它有没有察觉到异常。最好的情况下，Claude Opus 4.1 大约 20% 的时候能察觉并说出被注入的是什么，大多数时候察觉不到。作者提醒：模型也可能编造关于自己内心的说法。',
+    rel: '石堆 04 问"知道自己"的最小形式；这里是在大模型上直接测"知道自己内部发生了什么"。',
+    src: [['博客', 'https://www.anthropic.com/research/introspection'], ['论文', 'https://arxiv.org/abs/2601.01828']] },
+  { tag: '机器心智', date: '2023 / 2025', title: '用意识理论给 AI 列一张"指标清单"', where: 'Butlin、Long 等',
+    text: '不问"AI 像不像有意识"，而是从各家神经科学理论里推出一组可以检查的指标，逐条对照 AI 系统。2023 年的报告结论：目前没有 AI 满足这些指标，但也看不到明显的技术障碍。2025 年的后续论文把方法写得更正式。',
+    rel: '石堆 01 对照的正是这些理论；指标清单回答"像不像"，石堆想回答"缺哪一块"。',
+    src: [['2023 报告', 'https://arxiv.org/abs/2308.08708'], ['2025 论文', 'https://escholarship.org/uc/item/9wp8t1n8']] },
+  { tag: '机器心智', date: '2025-08', title: '大模型智能体有"求生本能"吗', where: 'Masumori & Ikegami', abstract: true,
+    text: '大模型智能体会觅食、避险，看起来像在求生。作者认为这些行为来自预训练时学到的人类经验法则。',
+    rel: '和石堆 01 的结果一致；石堆 01 多了配对对照，进一步显示这些行为不依赖于"真的必须自己维持"。',
+    src: [['论文', 'https://arxiv.org/abs/2508.12920']] },
+  { tag: '机器心智', date: '2024–2025', title: '只让智能体"维持体内稳定"，各种行为自己长了出来', where: 'Yoshida、Kuniyoshi 等', abstract: true,
+    text: '智能体唯一的目标是让体内的几个变量保持在正常范围（稳态强化学习），觅食、避险等多种行为自己出现，并在真机器人上做到。',
+    rel: '石堆 02、03 最接近的前人工作；石堆 03 的结果说明，这里起作用的可能是"从后果中学习"本身。',
+    src: [['论文', 'https://arxiv.org/abs/2507.04998']] },
+  { tag: '人工生命', date: '2024-12', title: '让 AI 去人工宇宙里自动"找生命"', where: 'Sakana AI、MIT 等 · ASAL',
+    text: '用能看懂图像的大模型给模拟出来的视频打分，在 Lenia、生命游戏、粒子生命等人工宇宙里自动搜索"像生命"的现象，找到了 Lenia 里新的会自己维持的"细胞"。',
+    rel: 'becoming 的人工宇宙（场、反应扩散、引力）也可以这样搜索：让机器替人去看哪组规则长出了活的东西。',
+    src: [['论文', 'https://arxiv.org/abs/2412.17799'], ['项目页', 'https://sakana.ai/asal/']] },
+  { tag: '宇宙中的生命', date: '2025-09', title: '火星"豹纹"岩石：迄今最强的潜在生命迹象', where: 'Nature · NASA 毅力号',
+    text: '毅力号在一块岩石里找到排成"豹纹"的矿物（蓝铁矿和硫复铁矿）和有机物。在地球上，这种组合常由微生物的化学反应产生。但非生物过程也可能造成类似结构，要确认需要把样本带回地球。',
+    rel: '"物质在什么条件下从死的变成活的"，在另一颗星球上的版本。',
+    src: [['NASA', 'https://www.jpl.nasa.gov/news/nasa-says-mars-rover-discovered-potential-biosignature-last-year/']] },
+  { tag: '宇宙中的生命', date: '2025–2026', title: 'K2-18b 的生命迹象之争', where: 'JWST · 多个团队',
+    text: '2025 年有团队宣称在这颗系外行星的大气里发现可能由生命产生的分子（DMS）。之后多项独立的重新分析认为信号在统计上不显著；2026 年 3 月的射电搜索也没有发现任何技术文明的信号。',
+    rel: '一个好例子：一个惊人的论断，被别人用新数据去推翻。',
+    src: [['重新分析', 'https://www.astronomy.com/science/new-study-revisits-signs-of-life-on-k2-18-b/'], ['射电搜索', 'https://www.astronomy.com/science/no-signs-of-technology-on-exoplanet-k2-18-b/']] },
+  { tag: '宇宙中的生命', date: '2025-07', title: '第三位星际访客 3I/ATLAS', where: 'ATLAS 巡天 · 多台望远镜',
+    text: '人类发现的第三个来自太阳系外的天体，是一颗活跃的彗星。韦布望远镜测到它的硅酸盐和星际介质里的很相似，这是第一次分析星际天体的矿物成分。',
+    rel: '别的恒星系统寄来的物质样本：宇宙里造出"我们"的原料，在别处长什么样。',
+    src: [['发现论文', 'https://arxiv.org/abs/2507.05252']] },
+  { tag: 'AI 的速度', date: '2026-11', title: 'AI 能独立完成的任务长度，约每 3.6 个月翻一倍', where: 'METR', abstract: true,
+    text: '以人类专家完成所需的时间来衡量任务长度，前沿 AI 智能体能以 50% 成功率完成的任务，长度大约每 3.6 个月翻一倍（95% 置信区间 2.1～4.9 个月），比 2025 年估计的 7 个月更快。需要判断力、难以变成训练环境的任务进步较慢。',
+    rel: '能力在指数增长，但"它知道自己在做什么吗"这个问题，没有因此离答案更近。',
+    src: [['METR', 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/']] },
+];
+const tabs = document.getElementById('tabs'), box = document.getElementById('fronts');
+const TAGS = ['全部', ...new Set(FRONTS.map(f => f.tag))];
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function render(tag) {
+  box.innerHTML = '';
+  for (const f of FRONTS) {
+    if (tag !== '全部' && f.tag !== tag) continue;
+    const a = el('article', 'front panel');
+    const meta = el('div', 'meta'); meta.append(el('span', 'tag', f.tag), el('span', '', f.date + (f.abstract ? ' · 摘要' : '')));
+    const src = el('div', 'src');
+    for (const [name, url] of f.src) { const l = el('a', '', name + ' ↗'); l.href = url; l.target = '_blank'; l.rel = 'noopener'; src.append(l); }
+    a.append(meta, el('h3', '', f.title), el('div', 'muted', f.where), el('p', '', f.text), el('div', 'rel', f.rel), src);
+    a.querySelector('.muted').style.fontSize = '13px';
+    box.append(a);
+  }
+}
+for (const t of TAGS) {
+  const b = el('button', t === '全部' ? 'on' : '', t);
+  b.onclick = () => { tabs.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); render(t); };
+  tabs.append(b);
+}
+render('全部');
+</script>
+<script src="/bg.js"></script>
+</body>
+</html>

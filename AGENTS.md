@@ -27,6 +27,10 @@ becoming/
 │   ├── core, physics, universe, renderer, app   人工宇宙（场、规则、引力、反应扩散）
 │   ├── brain                  Izhikevich 脉冲神经元
 │   └── sandbox                石堆 01 实验：大模型智能体在文字沙盒里，自我维持 vs 配对对照
+├── site/                      展示网站（becoming.vmadethis.com）：public/ 是网页本体，只上传这个目录
+│   ├── public/index.html      首页：从宇宙到意识的滚动叙事、初衷、石堆、实验室、前沿、书架
+│   ├── public/bg.js           背景粒子动效（按 data-stage 切换形态）
+│   └── public/lab/vehicle/    石堆 04 小车实验的网页版（规则、常数与 crates/selfworld 一致）
 ├── docs/                      对其他理论和项目的分析与结论
 └── references/                启发这个项目的论文与笔记
 ```
@@ -36,6 +40,11 @@ becoming/
 - 人工宇宙：`cargo run -p becoming`
 - 可视化示例：`cargo run -p becoming --example conway`（还有 `gravity_vis`、`nbody_vis`）
 - 神经元：`cargo run -p brain`
+
+## 展示网站
+- 本地预览：`python3 -m http.server 8767 -d site/public`
+- 部署：`cd site && env -u HTTPS_PROXY -u https_proxy npx wrangler deploy`（需作者同意）
+- 石堆有新结论时，同步更新 `site/public/index.html` 的石堆部分；前沿条目在同一文件的 `FRONTS` 数组里，每条必须附原始出处。
 
 ## 状态
 - 石堆 01（`stones/01-algorithm`）：论断"意识是一种算法"，已和已有理论对照；待回答"大模型缺的是哪一块算法"。
