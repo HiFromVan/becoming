@@ -51,3 +51,6 @@ footer { padding: 80px 0 50px; color: var(--dim); font-size: 14px; text-align: c
   body { font-size: 15px; }
   nav.top .links a.opt { display: none; }
 }
+
+nav.top .links a.gh { display: inline-grid; place-items: center; vertical-align: middle; opacity: .7; transition: opacity .2s; }
+nav.top .links a.gh:hover { opacity: 1; }
