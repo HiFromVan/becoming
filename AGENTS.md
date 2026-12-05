@@ -39,7 +39,7 @@ becoming/
 - 神经元：`cargo run -p brain`
 
 ## 展示网站
-- 展示网站 becoming.vmadethis.com 是独立仓库 [becoming-site](https://github.com/HiFromVan/becoming-site)（2026-12-05 从本仓库 `site/` 拆出）。本仓库只管研究，不放网页部署相关的东西。
+- 展示网站 becoming.vmadethis.com 是独立仓库 [becoming-site](https://github.com/vmadethis/becoming-site)（2026-12-05 从本仓库 `site/` 拆出）。本仓库只管研究，不放网页部署相关的东西。
 - 石堆有新结论时，记得去 becoming-site 同步更新石堆部分（本机路径 `../becoming-site`）。
 - 网页能直接跑研究代码：实验逻辑放在 crate 的 `lib.rs`，`main.rs` 只做命令行，`wasm.rs` 只做网页接口（不加实验逻辑）。`selfworld` 已这样拆好；以后的石堆照此做，才能在网页上运行。改了 `selfworld` 后，在 becoming-site 里运行 `tools/sync-wasm.sh` 更新网页版。
 
